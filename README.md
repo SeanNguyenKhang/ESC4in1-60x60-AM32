@@ -8,7 +8,7 @@ The board was designed for a 450 mm survey quadcopter (3S battery, 2212 1000KV m
 
 | Top | Bottom |
 |---|---|
-| ![Top side](images/top_3d.png) | ![Bottom side](images/bot_3d.png) |
+| ![Top side](top_3d.png) | ![Bottom side](bot_3d.png) |
 
 ## Specifications
 
