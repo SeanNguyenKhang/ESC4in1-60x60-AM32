@@ -1,0 +1,32 @@
+(version 1)
+(rule "FD6288 QFN pads"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && (A.memberOfFootprint('U1') || A.memberOfFootprint('U2') || A.memberOfFootprint('U9') || A.memberOfFootprint('U12'))")
+  (constraint clearance (min 0.15mm)))
+
+(rule "FD6288 QFN fanout"
+  (condition "B.Type == 'Pad' && (B.memberOfFootprint('U1') || B.memberOfFootprint('U2') || B.memberOfFootprint('U9') || B.memberOfFootprint('U12'))")
+  (constraint clearance (min 0.15mm)))
+
+(rule "ESC_1 phase V driver fanout"
+  (layer "F.Cu")
+  (condition "(A.Type == 'Track' || A.Type == 'Via') && (A.NetName == '/ESC_1/GHV' || A.NetName == '/ESC_1/PHASE_V' || A.NetName == '/ESC_1/VB2')")
+  (constraint clearance (min 0.17mm)))
+
+(rule "ESC_2 phase V driver fanout"
+  (layer "F.Cu")
+  (condition "(A.Type == 'Track' || A.Type == 'Via') && (A.NetName == '/ESC_2/GHV' || A.NetName == '/ESC_2/PHASE_V' || A.NetName == '/ESC_2/VB2')")
+  (constraint clearance (min 0.17mm)))
+
+(rule "ESC_3 phase V driver fanout"
+  (layer "F.Cu")
+  (condition "(A.Type == 'Track' || A.Type == 'Via') && (A.NetName == '/ESC_3/GHV' || A.NetName == '/ESC_3/PHASE_V' || A.NetName == '/ESC_3/VB2')")
+  (constraint clearance (min 0.17mm)))
+
+(rule "ESC_4 phase V driver fanout"
+  (layer "F.Cu")
+  (condition "(A.Type == 'Track' || A.Type == 'Via') && (A.NetName == '/ESC_4/GHV' || A.NetName == '/ESC_4/PHASE_V' || A.NetName == '/ESC_4/VB2')")
+  (constraint clearance (min 0.17mm)))
+
+(rule "Via khong nam trong hoac sat pad SMD"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD' && !B.memberOfFootprint('U1') && !B.memberOfFootprint('U2') && !B.memberOfFootprint('U9') && !B.memberOfFootprint('U12')")
+  (constraint physical_hole_clearance (min 0.15mm)))
